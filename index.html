@@ -361,7 +361,7 @@
     <div class="paper greet tilt-l">
       <svg class="pressed tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#sprig"/></svg>
       <button class="secret" style="right:6px; bottom:4px" type="button" aria-label="A secret note" aria-expanded="false" data-msg="I still smile every time your name lights up my phone." data-side="right"><svg aria-hidden="true"><use href="#heart"/></svg></button>
-      <h1>Hey Marioumy</h1>
+      <h1 id="hello">Hey Marioumy</h1>
       <p id="lede">A little something before the year ends. Open it when you're ready.</p>
     </div>
     <button class="envelope" id="envelope" type="button" aria-label="Open the envelope">
@@ -524,7 +524,8 @@
       </div>
       <div id="hny" hidden aria-live="polite">
         <h1>Happy New Year, Marioumy</h1>
-        <p>It's 2027. Our year. I love you.</p>
+        <p>If I could keep only one thing from last year, it would be you. If I could ask for only one thing this year, it would be you again.</p>
+        <p style="margin-top:.7rem">You're my calm, my favorite hello, and the only place that feels like home. I'll love you through every day of 2027, and every year after it.</p>
         <p class="name" style="font-size:2rem;font-weight:600;color:var(--wine);font-style:italic;margin-top:.6rem">Omar</p>
       </div>
     </div>
@@ -558,7 +559,8 @@
   $("date").textContent = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   $("year").textContent = "2027";
   if (isNewYear()) { // opened on or after 1 January 2027
-    $("lede").textContent = "A little something for the first days of 2027. Open it when you're ready.";
+    $("hello").textContent = "Happy New Year, Marioumy";
+    $("lede").textContent = "The first thing I want this year is you. So is the second, and the third. Open this when you're ready, my love.";
     $("question").textContent = "Will you let me spend this year by your side and make it our best one yet?";
   }
 
