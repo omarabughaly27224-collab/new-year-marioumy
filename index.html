@@ -546,6 +546,7 @@
     document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
     $(id).classList.add("active");
     closeWhispers();
+    setWords();
     scrollTo(0, 0);
     if (id === "step-5") setupPad();
     if (id === "step-9") setupScratch();
@@ -553,16 +554,18 @@
   }
 
   // Date on the letter; the coming year on the note
-  const now = new Date();
   const NEW_YEAR = new Date(2027, 0, 1); // midnight on her phone's clock
   const isNewYear = () => Date.now() >= NEW_YEAR.getTime();
-  $("date").textContent = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   $("year").textContent = "2027";
-  if (isNewYear()) { // opened on or after 1 January 2027
+  function setWords() { // also re-run on every page turn and when she comes back to the tab, so midnight is never missed
+    $("date").textContent = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    if (!isNewYear()) return;
     $("hello").textContent = "Happy New Year, Marioumy";
     $("lede").textContent = "The first thing I want this year is you. So is the second, and the third. Open this when you're ready, my love.";
     $("question").textContent = "Will you let me spend this year by your side and make it our best one yet?";
   }
+  setWords();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) setWords(); });
 
   // ---------- 1 -> 2: envelope ----------
   $("envelope").addEventListener("click", () => {
